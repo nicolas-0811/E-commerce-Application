@@ -33,22 +33,59 @@ A full-stack e-commerce platform built with modern web technologies, featuring u
 
 The easiest way to get started is using Docker.
 
-```
-# 1️⃣ Clone the repository
-git clone https://github.com/yourusername/e-commerce-application.git
-cd e-commerce-application
+### Environment Configuration
 
-# 2️⃣ Start all services
-docker-compose up --build
+### Quick Setup with Custom Credentials
 
-# 3️⃣ Access the application
-# Frontend
-http://localhost:3000
-# Backend API
-http://localhost:8080
-# API Docs (Swagger)
-http://localhost:8080/swagger-ui.html
-```
+1. **Create your environment file:**
+   ```bash
+   cp docker.env.template .env
+   ```
+
+2. **Edit the `.env` file** to customize your settings:
+   ```bash
+   # Database Configuration
+   POSTGRES_DB=ecommerce_db
+   POSTGRES_USER=postgres
+   POSTGRES_PASSWORD=your_secure_password_here
+   
+   # Backend Configuration
+   SPRING_PROFILES_ACTIVE=docker
+   SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/ecommerce_db
+   SPRING_DATASOURCE_USERNAME=postgres
+   SPRING_DATASOURCE_PASSWORD=your_secure_password_here
+   SPRING_SECURITY_JWT_SECRET=your_jwt_secret_key_here
+   SPRING_SECURITY_JWT_EXPIRATION=86400000
+   
+   # Server Configuration
+   SERVER_PORT=8080
+   ```
+
+3. **Start the application:**
+   ```bash
+   docker-compose up --build
+   ```
+   
+
+4. **Access the application**
+   
+   **Frontend**
+   
+   http://localhost:3000
+   
+   **Backend API**
+   
+   http://localhost:8080
+   
+   **API Docs (Swagger)**
+   
+   http://localhost:8080/swagger-ui.html
+
+### Security Notes
+- **Change the default passwords** for production use
+- **Generate a strong JWT secret** (at least 64 characters)
+- **Keep your `.env` file secure** and never commit it to version control
+
 Should this process fail, refer to the backend documentation in which the database and environmental variables setup is described in detail.
 
 ## **Project Structure**
