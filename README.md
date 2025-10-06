@@ -90,17 +90,13 @@ Should this process fail, refer to the backend documentation in which the databa
 
 ## **Project Structure**
 
-**e-commerce-application/**
-
-**backend** — Spring Boot REST API with PostgreSQL
-
-**frontend** — React TypeScript application with Material-UI
-
-**docker-compose.yml** — Multi-container setup for development
-
-**DOCKER.md** — Detailed Docker setup instructions
-
-**README.md** — Project overview and setup guide
+```
+e-commerce-application/
+├── backend/               # Spring Boot REST API (Java 17, PostgreSQL)
+├── frontend/              # React TypeScript app with Material-UI
+├── docker-compose.yml     # Multi-container setup for local dev
+└── DOCKER.md              # Detailed Docker setup instructions
+```
 
 ## **Documentation**
 
